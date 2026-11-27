@@ -1307,6 +1307,20 @@ write_csv(mortgage_rates, 'data/moneyfacts_mortgage_historic.csv')
 if (!quick) {
 
   master <- bind_rows(list(
+    imm %>%
+      mutate(label = 'Net migration',
+             note = "Latest annual estimate of UK immigration, minus emigration (ONS)",
+             parent = 'Immigration',
+             up = 'bad',
+             unit = '') %>%
+      select(label, note, parent, date, up, unit, total),
+    boats %>%
+      mutate(label = 'Small boat crossings',
+             note = "Number of people who have crossed the Channel in the past year (Home Office)",
+             parent = 'Immigration',
+             up = 'bad',
+             unit = '') %>%
+      select(label, note, parent, date, up, unit, 'total' = rolling),
     inf %>%
       mutate(label = 'Inflation',
              up = 'bad',
@@ -1335,13 +1349,6 @@ if (!quick) {
              up = 'good',
              unit = '£') %>%
       select(label, note, parent, date, up, unit, 'total' = wages),
-    boats %>%
-      mutate(label = 'Small boat crossings',
-             note = "Number of people who have crossed the Channel in the past year (Home Office)",
-             parent = 'Immigration',
-             up = 'bad',
-             unit = '') %>%
-      select(label, note, parent, date, up, unit, 'total' = rolling),
     waits %>%
       mutate(label = 'NHS waiting list',
              note = "Total size of waiting list (NHS England)",
@@ -1566,13 +1573,6 @@ if (!quick) {
              up = 'bad',
              unit = '') %>%
       select(label, note, parent, date, up, unit, 'total' = redundancies),
-    imm %>%
-      mutate(label = 'Net migration',
-             note = "Latest annual estimate of UK immigration, minus emigration (ONS)",
-             parent = 'Immigration',
-             up = 'bad',
-             unit = '') %>%
-      select(label, note, parent, date, up, unit, total),
     flights %>%
       mutate(label = 'Flights',
              note = 'Number of monthly flights to and from UK airports, seasonally-adjusted (ONS, EUROCONTROL)',
