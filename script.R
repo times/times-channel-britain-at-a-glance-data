@@ -1307,13 +1307,6 @@ write_csv(mortgage_rates, 'data/moneyfacts_mortgage_historic.csv')
 if (!quick) {
 
   master <- bind_rows(list(
-    imm %>%
-      mutate(label = 'Net migration',
-             note = "Latest annual estimate of UK immigration, minus emigration (ONS)",
-             parent = 'Immigration',
-             up = 'bad',
-             unit = '') %>%
-      select(label, note, parent, date, up, unit, total),
     boats %>%
       mutate(label = 'Small boat crossings',
              note = "Number of people who have crossed the Channel in the past year (Home Office)",
@@ -1321,6 +1314,13 @@ if (!quick) {
              up = 'bad',
              unit = '') %>%
       select(label, note, parent, date, up, unit, 'total' = rolling),
+    imm %>%
+      mutate(label = 'Net migration',
+             note = "Latest annual estimate of UK immigration, minus emigration (ONS)",
+             parent = 'Immigration',
+             up = 'bad',
+             unit = '') %>%
+      select(label, note, parent, date, up, unit, total),
     inf %>%
       mutate(label = 'Inflation',
              up = 'bad',
