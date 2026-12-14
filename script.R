@@ -469,8 +469,9 @@ app <- tryCatch({
 # (GfK's raw Overall Index Score isn't otherwise available as a downloadable
 # time series — FRED/OECD's "composite consumer confidence" series is a
 # differently-constructed measure and is NOT comparable/mergeable with it).
-# This file is static and version-controlled; update it manually if a fuller
-# back-run becomes available. Do not point this at downloads/ (gitignored).
+# This file is version-controlled and each run writes the scraped latest figure
+# back into it (see below), since older releases drop off NIQ's press-release
+# listing. Do not point this at downloads/ (gitignored).
 consumer_historic <- read_csv('data/gfk_consumer_historic.csv') %>%
   mutate(date = lubridate::ymd(date))
 
@@ -503,6 +504,8 @@ consumer <- consumer_historic %>%
   filter(!date %in% consumer_latest$date) %>%
   bind_rows(consumer_latest) %>%
   arrange(date)
+
+write_csv(consumer, 'data/gfk_consumer_historic.csv')
 
 
 

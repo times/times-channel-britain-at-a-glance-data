@@ -2954,10 +2954,10 @@
     "colour": "red",
     "colour2": "red",
     "colour5": "red",
-    "now": -24,
-    "change": -7,
-    "change2": -3,
-    "change5": -7,
+    "now": -22,
+    "change": -3,
+    "change2": -4,
+    "change5": -8,
     "unit": "%",
     "data": [
       {
@@ -3205,6 +3205,9 @@
       },
       {
         "2026-10-01": -24
+      },
+      {
+        "2026-11-01": -22
       }
     ]
   },
