@@ -1310,6 +1310,27 @@ write_csv(mortgage_rates, 'data/moneyfacts_mortgage_historic.csv')
 if (!quick) {
 
   master <- bind_rows(list(
+    wages %>%
+      mutate(label = 'Real wages',
+             note = "Average weekly wage, adjusted for inflation (ONS)",
+             parent = 'Living standards',
+             up = 'good',
+             unit = '£') %>%
+      select(label, note, parent, date, up, unit, 'total' = wages),
+    unemp %>%
+      mutate(label = 'Unemployment',
+             up = 'bad',
+             note = "Percentage of people not in work but looking for a job (ONS)",
+             parent = 'Economy',
+             unit = '%') %>%
+      select(label, note, parent, date, up, unit, 'total' = unem),
+    vac %>%
+      mutate(label = 'Job vacancies',
+             note = "Total number of job vacancies (ONS)",
+             parent = 'Economy',
+             up = 'good',
+             unit = '') %>%
+      select(label, note, parent, date, up, unit, 'total' = vacancies),
     boats %>%
       mutate(label = 'Small boat crossings',
              note = "Number of people who have crossed the Channel in the past year (Home Office)",
@@ -1331,27 +1352,6 @@ if (!quick) {
              parent = 'Economy',
              unit = '%') %>%
       select(label, note, parent, date, up, unit, 'total' = inf),
-    unemp %>%
-      mutate(label = 'Unemployment',
-             up = 'bad',
-             note = "Percentage of people not in work but looking for a job (ONS)",
-             parent = 'Economy',
-             unit = '%') %>%
-      select(label, note, parent, date, up, unit, 'total' = unem),
-    vac %>%
-      mutate(label = 'Job vacancies',
-             note = "Total number of job vacancies (ONS)",
-             parent = 'Economy',
-             up = 'good',
-             unit = '') %>%
-      select(label, note, parent, date, up, unit, 'total' = vacancies),
-    wages %>%
-      mutate(label = 'Real wages',
-             note = "Average weekly wage, adjusted for inflation (ONS)",
-             parent = 'Living standards',
-             up = 'good',
-             unit = '£') %>%
-      select(label, note, parent, date, up, unit, 'total' = wages),
     waits %>%
       mutate(label = 'NHS waiting list',
              note = "Total size of waiting list (NHS England)",
