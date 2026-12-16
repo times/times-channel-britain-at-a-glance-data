@@ -1331,6 +1331,13 @@ if (!quick) {
              up = 'good',
              unit = '') %>%
       select(label, note, parent, date, up, unit, 'total' = vacancies),
+    inf %>%
+      mutate(label = 'Inflation',
+             up = 'bad',
+             note = "Consumer prices index, change on previous 12 months (ONS)",
+             parent = 'Economy',
+             unit = '%') %>%
+      select(label, note, parent, date, up, unit, 'total' = inf),
     boats %>%
       mutate(label = 'Small boat crossings',
              note = "Number of people who have crossed the Channel in the past year (Home Office)",
@@ -1345,13 +1352,6 @@ if (!quick) {
              up = 'bad',
              unit = '') %>%
       select(label, note, parent, date, up, unit, total),
-    inf %>%
-      mutate(label = 'Inflation',
-             up = 'bad',
-             note = "Consumer prices index, change on previous 12 months (ONS)",
-             parent = 'Economy',
-             unit = '%') %>%
-      select(label, note, parent, date, up, unit, 'total' = inf),
     waits %>%
       mutate(label = 'NHS waiting list',
              note = "Total size of waiting list (NHS England)",
